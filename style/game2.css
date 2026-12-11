@@ -1,0 +1,386 @@
+
+/* ==============================
+   1. CSS Variables
+============================== */
+
+:root {
+    --bg-color: #212529;
+    --surface-color: #343a40;
+    --primary-color: #4dabf7;
+    --text-color: #ffffff;
+    --dark-color: #000000;
+    --shadow-color: #dee2e6;
+}
+
+
+/* ==============================
+   2. Reset & Base Styles
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: "Roboto", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+button {
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   3. Typography
+============================== */
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+h1 {
+    font-size: 3.2rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+p {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.small-text {
+    font-size: 1.4rem;
+}
+
+
+/* ==============================
+   4. Main Layout
+============================== */
+
+.main-container {
+    width: 99%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+.header {
+    margin-bottom: 2rem;
+}
+
+.main-page-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 1rem;
+}
+
+
+/* ==============================
+   5. Game & Scoreboard Panels
+============================== */
+
+.game-play-container,
+.result-container {
+    padding: 1rem;
+    background-color: var(--surface-color);
+    border-radius: 10px;
+}
+
+
+/* ==============================
+   6. Game Display
+============================== */
+
+.display-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    min-height: 180px;
+    margin-bottom: 2rem;
+}
+
+.display-result {
+    text-align: center;
+}
+
+.display {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.big-image {
+    width: 90px;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--shadow-color);
+}
+
+
+/* ==============================
+   7. Player Controls
+============================== */
+
+.play-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.user-choice-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+
+/* ==============================
+   8. Choice Buttons
+============================== */
+
+.choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.5rem;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-radius: 10px;
+    box-shadow: 0 0 5px var(--shadow-color);
+    transition:
+        transform 0.2s,
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.choice-btn img {
+    width: 35px;
+}
+
+.choice-btn.selected {
+    background-color: var(--text-color);
+    color: var(--dark-color);
+}
+
+.choice-btn:disabled {
+    cursor: default;
+}
+
+
+/* ==============================
+   9. Next Round Button
+============================== */
+
+.next-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+
+    background-color: var(--primary-color);
+    color: var(--dark-color);
+
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+
+    font-weight: 600;
+
+    transition:
+        opacity 0.2s,
+        color 0.2s,
+        background-color 0.2s;
+}
+
+.next-btn:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.next-btn:active:not(:disabled) {
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+}
+
+.next-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   10. Scoreboard
+============================== */
+
+.result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.result-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    width: 100%;
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.computer {
+    align-items: flex-end;
+}
+
+.player1,
+.player2 {
+    font-size: 2rem;
+}
+
+.count {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   11. Reset Match Button
+============================== */
+
+.reset-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    background-color: transparent;
+    color: var(--text-color);
+
+    transition: opacity 0.2s;
+}
+
+.reset-btn:hover {
+    opacity: 0.9;
+}
+
+.small-image {
+    width: 20px;
+}
+
+
+
+/* ==============================
+   1. Tablets
+============================== */
+
+@media (max-width: 850px) {
+    html {
+        font-size: 56.75%;
+    }
+}
+
+/* ==============================
+   2. Small Tablets & Mobiles
+============================== */
+
+@media (max-width: 720px) {
+    .main-page-section {
+        grid-template-columns: 1fr;
+    }
+
+    .game-play-container {
+        order: 2;
+    }
+
+    .result-container {
+        order: 1;
+    }
+
+    .game-play-container,
+    .result-container {
+        border-radius: 0;
+    }
+}
+
+/* ==============================
+   3. Mobile Devices
+============================== */
+
+@media (max-width: 400px) {
+    html {
+        font-size: 50%;
+    }
+
+    .big-image {
+        width: 80px;
+    }
+
+    .choice-btn img {
+        width: 30px;
+    }
+
+    .display-container {
+        min-height: 170px;
+    }
+}
+
+/* ==============================
+   4. Small Mobile Devices
+============================== */
+
+@media (max-width: 350px) {
+    html {
+        font-size: 43.75%;
+    }
+
+    .choice-btn img {
+        width: 25px;
+    }
+
+    .display-container {
+        min-height: 160px;
+    }
+}
+

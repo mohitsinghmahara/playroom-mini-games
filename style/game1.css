@@ -1,0 +1,280 @@
+
+/* ==============================
+   1. CSS Variables
+============================== */
+
+:root {
+    --bg-color: #f3f6ff;
+    --text-color: #18213d;
+    --primary-color: #3b4fe0;
+    --white-color: #ffffff;
+
+    --zero-color: #3b4fe0;
+    --cross-color: #e8552d;
+    --board-color: #e9edfc;
+    --muted-color: #626b89;
+    --shadow-color: #3b4ee034;
+}
+
+
+/* ==============================
+   2. Reset & Base Styles
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: "Roboto", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.6rem;
+}
+
+
+/* ==============================
+   3. Typography
+============================== */
+
+h1 {
+    font-size: 4.8rem;
+    font-weight: 700;
+}
+
+p {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.small-text {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--muted-color);
+}
+
+
+/* ==============================
+   4. Main Layout
+============================== */
+
+.main-game-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+
+    width: 98%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+
+/* ==============================
+   5. Scoreboard
+============================== */
+
+.result-status {
+    display: flex;
+    gap: 3rem;
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    gap: 1rem;
+
+    padding: 3rem 0;
+    text-align: center;
+
+    background-color: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+/* Player Symbols */
+.zero-color,
+.cross-color {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.zero-color {
+    color: var(--zero-color);
+}
+
+.cross-color {
+    color: var(--cross-color);
+}
+
+/* Score Count */
+.resultCount {
+    font-size: 3rem;
+}
+
+
+/* ==============================
+   6. Action Buttons
+============================== */
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.5rem 3rem;
+    background-color: var(--text-color);
+    color: var(--white-color);
+    border: 2px solid var(--text-color);
+    border-radius: 10px;
+    transition:
+        opacity 0.2s,
+        background-color 0.2s,
+        color 0.2s;
+}
+.btn:hover {
+    opacity: 0.9;
+}
+.btn:active {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+.btn img {
+    width: 20px;
+}
+
+
+/* ==============================
+   7. Game Container
+============================== */
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    padding: 2rem;
+
+    background-color: var(--white-color);
+    border-radius: 20px;
+    box-shadow: 0 0 20px var(--shadow-color);
+}
+
+/* Game Status */
+.game-status {
+    display: flex;
+    justify-content: space-between;
+}
+
+.game-status p {
+    font-weight: 700;
+}
+
+
+/* ==============================
+   8. Game Board
+============================== */
+
+.button-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.game-inp-play {
+    aspect-ratio: 1;
+
+    background-color: var(--board-color);
+    border-radius: 15px;
+
+    font-size: 5rem;
+}
+
+
+/* ==============================
+   9. Animations
+============================== */
+
+.rotateBtn {
+    animation: rotate 1s linear;
+}
+
+@keyframes rotate {
+    from {
+        transform: perspective(500px) rotateY(0deg);
+    }
+
+    to {
+        transform: perspective(500px) rotateY(-180deg);
+    }
+}
+
+
+/* ==============================
+   10. Responsive Design
+============================== */
+
+/* Tablets */
+@media (max-width: 990px) {
+    html {
+        font-size: 56.75%;
+    }
+}
+
+/* Small Tablets & Mobile Devices */
+@media (max-width: 850px) {
+    .main-game-section {
+        grid-template-columns: 1fr;
+        width: 99%;
+        max-width: 420px;
+        padding: 2rem 0;
+    }
+
+    .hero-section h1,
+    .hero-section p {
+        text-align: center;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 420px) {
+    html {
+        font-size: 50%;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 350px) {
+    html {
+        font-size: 43.75%;
+    }
+}
