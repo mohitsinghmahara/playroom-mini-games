@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissior</title>
+    <link rel="icon" type="image/png" href="images/images-Photoroom.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel = "stylesheet" href = "style/game2.css">
+</head>
+<body>
+    
+    <div class = "main-container">
+        
+        <header class = "header">
+            <h1>Rock Paper Scissior</h1>
+        </header>
+
+        <main class = "main-page-section">
+
+            <section class = "game-play-container">
+
+                <div class = "display-container">
+                    
+                    <h2 class = "display-result"></h2>
+                    <div class = "display"></div>
+
+                </div>
+
+                <div class = "play-container">
+
+                    <p class = "small-text">YOUR MOVE</p>
+
+                    <div class = "user-choice-container">
+
+                        <button class = "choice-btn">
+                            <img src="images/Rock.png" alt="">
+                            Rock
+                        </button>
+
+                        <button class = "choice-btn">
+                            <img src = "/images/Paper.png" alt="">
+                            Paper
+                        </button>
+
+                        <button class = "choice-btn">
+                            <img src = "/images/Scissors.png" alt="">
+                            Scissior
+                        </button>
+
+                    </div>
+
+                    <button class = "next-btn">Next Round</button>
+
+                </div>
+
+            </section>
+
+            <section class = "result-container">
+
+                <p class = "small-text">THE SCORE</p>
+
+                <div class = "result-wrapper">
+                    
+                    <div class = "result">
+                        <p class = "player1">You</p>
+                        <p class = "count">00</p>
+                    </div>
+
+                    <div class = "result computer">
+                        <p class = "player2">Computer</p>
+                        <p class = "count">00</p>
+                    </div>
+
+                </div>
+                
+                <button type="button" class="reset-btn small-text">
+                    <img class="small-image" src="images/undo.png" alt="">
+                    Reset match
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src = "game2.js"></script>
+</body>
+</html>
