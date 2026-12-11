@@ -36,7 +36,7 @@ choices.forEach((btn) => {
 });
 
 function btnAction(btn) {
-    userChoice = btn.textContent;
+    userChoice = btn.textContent.trim();
     btn.classList.add('selected');
     
     const img = btn.querySelector('img');
@@ -72,10 +72,10 @@ nextRound.addEventListener('click', clearRound);
 function play() {
     computerChoice = option[Math.floor(Math.random() * option.length)];
     const r = checkWinner(computerChoice)
-    if (r == 'tie') {
+    if (r === 'tie') {
         displayResult.innerText = 'Match tied.';
     }
-    else if(r == 'computer') {
+    else if(r === 'computer') {
         displayResult.innerText = 'You are defeated.';
         computerScore.textContent = String(++computerwin).padStart(2, '0');
     }
@@ -91,9 +91,9 @@ function checkWinner(computerChoice) {
     }
 
     if (
-        (userChoice === 'Rock' && computerChoice === 'Paper') ||
         (userChoice === 'Paper' && computerChoice === 'Scissors') ||
-        (userChoice === 'Scissors' && computerChoice === 'Rock')
+        (userChoice === 'Scissors'  && computerChoice === 'Rock' ) ||
+        (userChoice === 'Rock' && computerChoice === 'Paper')
     ) {
         return 'computer';
     }
